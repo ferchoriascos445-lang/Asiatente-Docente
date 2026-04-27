@@ -1,36 +1,70 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🎓 SkillPath AI: Ecosistema de Gestión Pedagógica Integral
 
-## Getting Started
+**SkillPath AI** es una plataforma avanzada diseñada para transformar la labor docente mediante la integración de Inteligencia Artificial (Llama-3.3-70b vía Groq) y una arquitectura técnica sólida. El sistema automatiza la creación de planes de clase, evaluaciones con Taxonomía de Bloom e informes de desempeño, alineándose estrictamente con los lineamientos del Ministerio de Educación Nacional (MEN) de Colombia.
 
-First, run the development server:
+---
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## 🚀 Estado del Proyecto
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### ✅ Logros Actuales
+* **IA Pedagógica:** Prompts optimizados bajo la Taxonomía de Bloom para asegurar rigor académico.
+* **UI/UX Moderna:** Implementación de `framer-motion` para transiciones fluidas y `headlessui` para componentes accesibles.
+* **Visualización de Datos:** Estadísticas de rendimiento estudiantil integradas con `Recharts`.
+* **Exportación:** Generación funcional de documentos en formato `.docx`.
+* **Personalización:** Soporte nativo para modo oscuro y branding institucional.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### 🛠️ En Desarrollo (Roadmap Crítico)
+* **Migración Arquitectural:** Refactorización de `page.tsx` (2114 líneas) hacia componentes atómicos y hooks especializados.
+* **Sistema de Persistencia:** Transición de `localStorage` hacia un backend con PostgreSQL/Supabase.
+* **Robustez de IA:** Implementación de *System Prompts* dinámicos y manejo de streaming (SSE) para mejorar la UX.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+---
 
-## Learn More
+## 🏗️ Arquitectura Técnica
 
-To learn more about Next.js, take a look at the following resources:
+### Frontend
+* **Framework:** Next.js / React
+* **Estilos:** Tailwind CSS
+* **Animaciones:** Framer Motion
+* **Estado:** React Hooks (Context API / Zustand en camino)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Backend & Datos (Stack Propuesto)
+* **Lenguaje/Framework:** Java con Spring Boot (Arquitectura Limpia)
+* **Base de Datos:** SQL (PostgreSQL para persistencia de planes y notas)
+* **IA:** Integración con Groq (Modelos Llama-3.3-70b)
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+---
 
-## Deploy on Vercel
+## 📋 Características Principales
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### 1. Generador de Planes de Clase
+Diseño de secuencias didácticas semanales completas.
+* **Soporte Extendido:** Configuración de `max_tokens` (8k-12k) para evitar truncamiento en documentos largos.
+* **Alineación Normativa:** Generación basada en Derechos Básicos de Aprendizaje (DBA) y Ley 115.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### 2. Evaluación Analítica
+Creación de rúbricas y exámenes basados en niveles de desempeño.
+* **Determinismo:** Temperatura ajustada (0.3) para garantizar coherencia y rigor en evaluaciones.
+
+### 3. Gestión de Notas y Estadísticas
+Seguimiento en tiempo real del progreso del grupo.
+* **IA Predictiva:** Análisis de patrones para sugerir refuerzos en temas donde el rendimiento es bajo mediante `Recharts`.
+
+---
+
+## ⚠️ Desafíos Técnicos y Soluciones
+
+| Problema | Impacto | Solución Programada |
+| :--- | :--- | :--- |
+| **Persistencia Volátil** | Crítico | Migrar de `localStorage` a una base de datos SQL persistente. |
+| **Diálogos Nativos** | UX Crítico | Reemplazar `window.prompt/alert` por Modales de `HeadlessUI` y Toasts (`Sonner`). |
+| **Falta de System Prompt** | Consistencia | Definir roles persistentes de "Asistente Pedagógico" en el backend. |
+| **Monolito de UI** | Mantenimiento | Descomponer `page.tsx` en componentes reutilizables y hooks. |
+
+---
+
+## 🛠️ Instalación y Configuración
+
+1. **Clonar el repositorio:**
+   ```bash
+   git clone [https://github.com/tu-usuario/skillpath-ai.git](https://github.com/tu-usuario/skillpath-ai.git)
